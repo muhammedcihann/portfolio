@@ -1,30 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
 import { MapPin, Briefcase, GraduationCap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { portfolioData } from '@/mock';
+import { useAnimateOnScroll } from '@/hooks/useAnimateOnScroll';
 
 const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    const currentRef = sectionRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => currentRef && observer.unobserve(currentRef);
-  }, []);
+  const [sectionRef, isVisible] = useAnimateOnScroll({ threshold: 0.1 });
 
   return (
     <section id="about" ref={sectionRef} className="py-20 bg-white dark:bg-slate-900">

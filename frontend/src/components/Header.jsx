@@ -131,7 +131,7 @@ const Header = ({ theme, toggleTheme }) => {
         </div>
 
         {/* Mobile Menu */}
-        <div className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-96' : 'max-h-0'}`}>
+        <div className={`md:hidden transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-96' : 'max-h-0'} bg-white dark:bg-slate-900`}>
           <nav className="py-2 border-t border-gray-200 dark:border-gray-700">
             {navItems.map((item) => (
               <a
